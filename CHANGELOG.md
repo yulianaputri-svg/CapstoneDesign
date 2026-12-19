@@ -3,6 +3,8 @@
 ## 0.6.3 (19 December 2026): start page (lobby) and scale-aware reliability page
 - New start page: hero with the evidence behind the design, eight-step overview, comparison with the tools students use,
   verification results and privacy promise; "Start my analysis" and "Try with demo data" buttons; Home entry in the sidebar.
+- Report: "Draft results chapter (Word)" — descriptives, validity & reliability per scale, every analysis with its
+  assumption checks, decision path, H0 decision and APA paragraph, assembled into an editable .docx (python-docx added).
 - The upload step no longer repeats the hero, so step 1 starts directly with the file.
 - Found in the DS-Q60 case study: the reliability page pre-selected every Likert item, so the first α mixed constructs.
 - Items are now grouped into scales by their common name prefix (KP1–KP4 → KP); an overview table shows α, label and

@@ -20,7 +20,7 @@ and records every step (with the equivalent R call) in a PDF report.
 | 5 Reliability & validity | Scales detected from item names (KP1–KP4 → KP); Cronbach's α per scale; item-rest r against the r-table |
 | 6 Smart insights | All variable pairs scanned, Holm-corrected |
 | 7 Analyse | Method advisor → recommended test, assumption checks, question-change warning, effect size, explanation, APA paragraph, transparency record |
-| 8 Report | One PDF with data changes, analyses, explanations and R calls; cleaned data and change log as CSV |
+| 8 Report | One PDF with data changes, analyses, explanations and R calls; draft results chapter (.docx); cleaned data and change log as CSV |
 | Tools | Sample-size planner, test guide, privacy & performance panel |
 
 Methods: Pearson, Spearman, Kendall τ-b · Welch t, Mann–Whitney U, bootstrap CI · one-way ANOVA, Welch ANOVA,
