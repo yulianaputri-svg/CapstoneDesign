@@ -1,48 +1,49 @@
-# SwiftStat: guided, transparent statistics for students
+# SwiftStat — guided, transparent statistics for student research
 
-Capstone Design · Group 4 · Industrial Engineering, President University · **version 0.6.0**
+**Live app:** https://data-analystics.streamlit.app · **Version:** 0.6.3 (19 December 2026)
+Capstone Design · Group 4 · Industrial Engineering, President University · Lecturer: Johan Krisnanto Runtuk, Ph.D.
 
-SwiftStat guides a student from a raw survey file to a correct, explained and traceable result:
-upload → confirm variable types → clean data (nothing changes without confirmation) → explore →
-method advisor with its decision path → result with effect size, plain-language explanation and
-APA sentence → one-click PDF report. Data stays in the session's memory only; nothing is stored or shared.
+SwiftStat takes a student from a raw questionnaire or experiment file to a result they can explain and defend:
+it finds data problems and fixes them only with consent, asks what the student wants to compare before checking
+assumptions, recommends a test with its decision path, explains the result in plain words, writes the APA paragraph,
+and records every step (with the equivalent R call) in a PDF report.
 
-## Folder contents
+## The guided workflow
 
-| Path | What it is |
+| Step | What happens |
 |---|---|
-| `app.py` | Streamlit interface (source version, uses the `swiftstat_core` package) |
-| `swiftstat_core/` | Statistics core: input, types, quality, assumptions, methods, recommender, explanations, report |
-| `.streamlit/config.toml` | Upload limit 5 MB, XSRF protection, no telemetry, minimal toolbar |
-| `deploy/` | **Single-file version for Streamlit Community Cloud** (`app.py` with the core embedded + `requirements.txt` + config) |
-| `tests/` | 18 unit tests and a 6-language smoke test |
-| `verification/` | Independent exact reference, test cases TC-01 to TC-17, Monte Carlo simulation and their result logs (EV-11) |
-| `build_bundle.py` | Rebuilds the single-file version into `dist/app.py` after a code change |
-| `bench.py` | Local performance benchmark (NFR-05) |
-| `run_windows.bat` / `run_tests_windows.bat` | One-click run and test on Windows |
+| Home | Start page: the need, the eight steps, comparison with common tools, verification results, privacy |
+| 1 Upload | CSV/XLSX up to 5 MB, 10–10,000 rows, 2–50 columns; delimiter, header row and sheet detected |
+| 2 Variables | Rule-based type for every column (numeric, Likert/ordinal, categorical, date, ID) with the reason shown |
+| 3 Data quality | Missing values, duplicates, type mismatches, label variants, typos, mixed formats, Tukey outliers — preview, consent, change log |
+| 4 Explore | Descriptives and charts per variable type, group summaries, relationship map |
+| 5 Reliability & validity | Scales detected from item names (KP1–KP4 → KP); Cronbach's α per scale; item-rest r against the r-table |
+| 6 Smart insights | All variable pairs scanned, Holm-corrected |
+| 7 Analyse | Method advisor → recommended test, assumption checks, question-change warning, effect size, explanation, APA paragraph, transparency record |
+| 8 Report | One PDF with data changes, analyses, explanations and R calls; cleaned data and change log as CSV |
+| Tools | Sample-size planner, test guide, privacy & performance panel |
 
-## Menjalankan di laptop (Windows)
-1. Pastikan Python 3.10 atau lebih baru sudah terpasang (python.org, centang *Add Python to PATH*).
-2. Klik dua kali `run_windows.bat`. Pertama kali akan memasang library (perlu internet, beberapa menit).
-3. Browser terbuka otomatis di `http://localhost:8501`.
+Methods: Pearson, Spearman, Kendall τ-b · Welch t, Mann–Whitney U, bootstrap CI · one-way ANOVA, Welch ANOVA,
+Kruskal–Wallis, Tukey HSD · χ², Fisher exact · OLS regression with VIF · paired t, Wilcoxon signed-rank.
 
-Manual: `pip install -r requirements.txt` lalu `streamlit run app.py`.
+## Verification (see the final report, Chapter VII)
 
-## Deploy ulang ke Streamlit Community Cloud
-1. Di repo GitHub aplikasi, ganti `app.py` dan `requirements.txt` dengan file dari folder `deploy/`,
-   dan tambahkan folder `deploy/.streamlit/` sebagai `.streamlit/` di root repo.
-2. Commit. Streamlit Cloud akan me-redeploy otomatis (atau klik *Reboot app* di share.streamlit.io).
-3. Buka aplikasinya dan cek di sidebar bawah tertulis **SwiftStat 0.6.0**.
+- 45/45 statistics agree with an independent exact reference (largest relative difference 1.7 × 10⁻¹³ vs tolerance 10⁻⁶)
+- 31/31 method-advisor decision cases follow the written rules
+- Monte Carlo: false-positive rate of the advisor's decisions 4.2–6.0 % vs nominal 5 %
+- End-to-end run on a 60-respondent synthetic questionnaire: 14/14 values identical to an independent computation
 
-## After changing the code
-```bash
-python build_bundle.py          # regenerates dist/app.py; copy it to deploy/app.py
-python -m pytest -q tests/test_core.py
-python tests/smoke_app.py
+## Run locally
+
+```
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-## Verification
-`verification/` recomputes every statistic with exact arithmetic (Python `fractions`/`decimal`, Numerical Recipes
-incomplete beta and gamma) and compares with SwiftStat (relative tolerance 1e-6 for statistics, absolute 1e-4 for p-values).
-Results: 49/49 accuracy comparisons pass; functional test logs are in `verification/results/`.
-Run: `python verification/tc_accuracy.py` (needs the folder's parent on the Python path).
+`.streamlit/config.toml` sets the 5 MB upload limit, switches usage statistics off and hides error details —
+keep it in the repository when deploying.
+
+## Privacy
+
+Data is held only in the user's session memory, never written to disk or sent to third parties, and cleared when the
+tab closes, on "Clear my data", or after 30 idle minutes. Do not upload names, phone numbers or student IDs.
